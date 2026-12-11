@@ -32,7 +32,7 @@
   {% else %}
     <meta property="og:description" content="RoboRacer Korea는 1/10 스케일 자율주행 플랫폼을 기반으로 교육, 경진대회, 연구 활동을 지원하는 비영리 협력 조직입니다.">
   {% endif %}
-  <meta property="og:image" content="{{ site.url }}{{ '/assets/images/logo_korea.png' | relative_url }}">
+  <meta property="og:image" content="{{ site.url }}{{ page.image | default: '/assets/images/logo_korea.png' | relative_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ko_KR">
@@ -47,7 +47,7 @@
   {% else %}
     <meta name="twitter:description" content="RoboRacer Korea는 1/10 스케일 자율주행 플랫폼을 기반으로 교육, 경진대회, 연구 활동을 지원하는 비영리 협력 조직입니다.">
   {% endif %}
-  <meta name="twitter:image" content="{{ site.url }}{{ '/assets/images/logo_korea.png' | relative_url }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ page.image | default: '/assets/images/logo_korea.png' | relative_url }}">
   
   <!-- Favicon -->
   <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
@@ -65,6 +65,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-theme.css' | relative_url }}" media="screen">
   <link rel="stylesheet" href="{{ '/assets/css/da-slider.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site-navigation.css' | relative_url }}">
   {% for stylesheet in page.stylesheets %}
   <link rel="stylesheet" href="{{ stylesheet | relative_url }}">
   {% endfor %}
@@ -106,113 +107,12 @@
   <script src="{{ '/assets/js/respond.min.js' | relative_url }}"></script>
   <![endif]-->
 </head>
-<body>
+<body class="rr-site">
   <!-- Skip to main content link for screen readers -->
   <a href="#main-content" class="sr-only sr-only-focusable skip-link">본문으로 바로가기</a>
   
-  <!-- Fixed navbar -->
-  <nav class="navbar navbar-inverse navbar-fixed-top headroom" role="navigation" aria-label="주요 메뉴">
-    <div class="container">
-      <div class="navbar-header">
-        <!-- Button for smallest screens -->
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation">
-          <span class="icon-bar" aria-hidden="true"></span> 
-          <span class="icon-bar" aria-hidden="true"></span> 
-          <span class="icon-bar" aria-hidden="true"></span>
-          <span class="sr-only">메뉴 토글</span>
-        </button>
-        <a class="navbar-brand" href="{{ '/' | relative_url }}" aria-label="RoboRacer Korea 홈페이지로 이동">
-          <img src="{{ '/assets/images/roboracer_korea_banner_2_1.jpeg' | relative_url }}" alt="RoboRacer Korea 로고" width="150" height="50">
-        </a>
-      </div>
+  {% include site-navigation.html %}
 
-        <div class="navbar-collapse collapse" id="main-navigation">
-    <!-- Search Form -->
-    <form class="navbar-form navbar-right" role="search" id="site-search-form" style="display: none;">
-      <div class="form-group">
-        <input type="text" class="form-control" id="site-search-input" placeholder="검색..." aria-label="사이트 검색">
-        <button type="submit" class="btn btn-default sr-only">검색</button>
-      </div>
-    </form>
-    
-    <ul class="nav navbar-nav pull-right" role="menubar">
-      <!-- About -->
-      <li role="none" {% if page.nav_active == 'home' %}class="active"{% endif %}>
-        <a href="{{ '/' | relative_url }}" role="menuitem" {% if page.nav_active == 'home' %}aria-current="page"{% endif %}>About</a>
-      </li>
-
-      <!-- Organization (About 하위) -->
-      <li role="none" {% if page.nav_active == 'organization' %}class="active"{% endif %}>
-        <a href="{{ '/organization' | relative_url }}" role="menuitem" {% if page.nav_active == 'organization' %}aria-current="page"{% endif %}>Organization</a>
-      </li>
-
-      <!-- Programs Dropdown -->
-      <li class="dropdown {% if page.nav_active == 'build' or page.nav_active == 'learn' or page.nav_active == 'race' or page.nav_active == 'events' or page.nav_active == 'research' or page.nav_active == 'education' %}active{% endif %}">
-        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-          Programs <span class="caret"></span>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-right">
-          <li {% if page.nav_active == 'build' %}class="active"{% endif %}>
-            <a href="{{ '/build' | relative_url }}" {% if page.nav_active == 'build' %}aria-current="page"{% endif %}>Build</a>
-          </li>
-          <li {% if page.nav_active == 'learn' %}class="active"{% endif %}>
-            <a href="{{ '/learn' | relative_url }}" {% if page.nav_active == 'learn' %}aria-current="page"{% endif %}>Learn</a>
-          </li>
-          <li {% if page.nav_active == 'race' %}class="active"{% endif %}>
-            <a href="{{ '/race' | relative_url }}" {% if page.nav_active == 'race' %}aria-current="page"{% endif %}>Race</a>
-          </li>
-          <li {% if page.nav_active == 'research' %}class="active"{% endif %}>
-            <a href="{{ '/research.html' | relative_url }}" {% if page.nav_active == 'research' %}aria-current="page"{% endif %}>Research</a>
-          </li>
-          <li {% if page.nav_active == 'events' %}class="active"{% endif %}>
-            <a href="{{ '/events' | relative_url }}" {% if page.nav_active == 'events' %}aria-current="page"{% endif %}>Events</a>
-          </li>
-          <li {% if page.nav_active == 'education' %}class="active"{% endif %}>
-            <a href="{{ '/edu' | relative_url }}" {% if page.nav_active == 'education' %}aria-current="page"{% endif %}>Education</a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- Community Dropdown -->
-      <li class="dropdown {% if page.nav_active == 'community' or page.nav_active == 'join' %}active{% endif %}">
-        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-          Community <span class="caret"></span>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-right">
-          <li {% if page.nav_active == 'community' %}class="active"{% endif %}>
-            <a href="{{ '/community.html' | relative_url }}" {% if page.nav_active == 'community' %}aria-current="page"{% endif %}>Community</a>
-          </li>
-          <li {% if page.nav_active == 'join' %}class="active"{% endif %}>
-            <a href="{{ '/join' | relative_url }}" {% if page.nav_active == 'join' %}aria-current="page"{% endif %}>Join</a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- News -->
-      <li role="none" {% if page.nav_active == 'news' %}class="active"{% endif %}>
-        <a href="{{ '/news' | relative_url }}" role="menuitem" {% if page.nav_active == 'news' %}aria-current="page"{% endif %}>News</a>
-      </li>
-
-      <!-- Record (단독 메뉴) -->
-      <li role="none" {% if page.nav_active == 'record' %}class="active"{% endif %}>
-        <a href="{{ '/record.html' | relative_url }}" role="menuitem" {% if page.nav_active == 'record' %}aria-current="page"{% endif %}>Record</a>
-      </li>
-
-      <!-- Search Toggle Button (맨 뒤) -->
-      <li role="none" class="search-toggle">
-        <a href="#" role="menuitem" id="search-toggle-btn" aria-label="검색 열기" title="검색">
-          <i class="fa fa-search" aria-hidden="true"></i>
-          <span class="sr-only">검색</span>
-        </a>
-      </li>
-
-    </ul>
-        </div><!--/.nav-collapse -->
-
-
-    </div>
-  </nav> 
-  <!-- /.navbar -->
 
   <!-- 메인 콘텐츠 -->
   <main role="main" id="main-content" tabindex="-1">
@@ -256,7 +156,7 @@
           <div class="panel-body">
             <p>협력, 개최, 후원 문의는 아래 메일로 연락해주세요.</p>
             <ul>
-              <li><i class="fa fa-phone"></i> +82-55-772-9174/+82-01-9253-1935</li>
+              <li><i class="fa fa-phone"></i> <a href="tel:+82557729174">+82-55-772-9174</a></li>
 
               <li>
                 <i class="fa fa-envelope-o"></i>
@@ -271,14 +171,12 @@
 
 
         <div class="col-md-3 panel">
-          <h3 class="panel-title">Follow us</h3>
+          <h3 class="panel-title">함께 연결하기</h3>
           <div class="panel-body">
             <p class="follow-me-icons">
-              <a href="" aria-label="Twitter에서 RoboRacer Korea 팔로우"><i class="fa fa-twitter fa-2" aria-hidden="true"></i></a>
-              <a href="" aria-label="GitHub에서 RoboRacer Korea 팔로우"><i class="fa fa-github fa-2" aria-hidden="true"></i></a>
-              <a href="" aria-label="Facebook에서 RoboRacer Korea 팔로우"><i class="fa fa-facebook fa-2" aria-hidden="true"></i></a>
-              <a href="" aria-label="YouTube에서 RoboRacer Korea 팔로우"><i class="fa fa-youtube fa-2" aria-hidden="true"></i></a>
-              <a href="" aria-label="Pinterest에서 RoboRacer Korea 팔로우"><i class="fa fa-pinterest fa-2" aria-hidden="true"></i></a>
+              <a href="https://github.com/gnucybersafetylab" aria-label="RoboRacer Korea GitHub"><i class="fa fa-github fa-2" aria-hidden="true"></i></a>
+              <a href="{{ '/record.html' | relative_url }}" aria-label="대회 영상과 기록"><i class="fa fa-play-circle fa-2" aria-hidden="true"></i></a>
+              <a href="mailto:roboracer.korea@gmail.com" aria-label="이메일 문의"><i class="fa fa-envelope-o fa-2" aria-hidden="true"></i></a>
             </p> 
           </div>
         </div>
@@ -292,7 +190,7 @@
         <div class="col-md-6 panel">
           <div class="panel-body">
             <p class="simplenav">
-              <a href="{{ '/' | relative_url }}">About</a> | 
+              <a href="{{ '/' | relative_url }}">Home</a> |
               <a href="{{ '/organization' | relative_url }}">Organization</a> |
               <a href="{{ '/build' | relative_url }}">Build</a> |
               <a href="{{ '/learn' | relative_url }}">Learn</a> |
@@ -343,5 +241,8 @@
 <!-- Site-specific JS -->
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 
+{% for script in page.scripts %}
+<script src="{{ script | relative_url }}" defer></script>
+{% endfor %}
 </body>
 </html>

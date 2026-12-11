@@ -1,84 +1,21 @@
 ---
 layout: default
-title: "News"
+title: "소식·보도"
 nav_active: "news"
+description: "RoboRacer Korea 관련 언론 기사, 공식 보도자료와 대회 공지를 모았습니다. 매체·기관의 원문 링크로 확인하세요."
+stylesheets:
+  - /assets/css/home.css
 ---
-
-<main role="main" class="news-page">
-
-  <header id="head" class="secondary">
-    <div class="container">
-      <h1 class="page-title">News</h1>
+<div class="rr-home rr-news-page">
+  <header class="rr-news-page-header"><div class="rr-shell"><p class="rr-eyebrow">NEWS &amp; PRESS</p><h1>소식·보도</h1><p>레이스 현장부터 다음 대회 소식까지.<br>언론 기사와 공식 발표에서 RoboRacer를 만나보세요.</p><a class="rr-text-link" href="{{ '/race/' | relative_url }}">대회 일정과 기록 <span aria-hidden="true">↗</span></a></div></header>
+  <section class="rr-shell rr-section" aria-label="언론 보도와 공식 소식 목록">
+    <div class="rr-news-page-intro"><h2>최신 소식</h2><p>발행일순으로 정리했습니다. 각 항목은 매체·기관의 원문으로 연결됩니다.</p></div>
+    <div class="rr-news-grid rr-news-archive">
+      {% assign press_items = site.data.press | sort: 'published' | reverse %}
+      {% for item in press_items %}
+      <a class="rr-news-card" href="{{ item.url | escape }}"><p class="rr-news-meta"><span>{{ item.category | escape }}</span><time datetime="{{ item.published }}">{{ item.date_label | escape }}</time></p><h3>{{ item.title | escape }}</h3><p>{{ item.summary | escape }}</p><span class="rr-news-source">{{ item.publisher | escape }} <span aria-hidden="true">원문 보기 ↗</span></span></a>
+      {% endfor %}
     </div>
-  </header>
-
-  <div class="container">
-
-    <section id="news-list" class="news-section">
-      <div class="heading">
-        <span class="news-label">LATEST UPDATES</span>
-        <h2>RoboRacer &amp; F1TENTH 소식</h2>
-        <p class="section-text">
-          아래 목록은 RoboRacer Korea 및 F1TENTH Korea에서 진행 중이거나 예정된
-          주요 행사와 프로젝트를 간략히 정리한 것입니다. 상세 내용과 사진, 결과 보고 등은
-          순차적으로 업데이트될 예정입니다.
-        </p>
-      </div>
-
-      <!-- 카드 1 -->
-      <article class="news-card">
-        <div class="news-thumb">
-          <div class="news-thumb-placeholder">
-            <span class="news-thumb-tag">Event</span>
-            <span>Image Coming Soon</span>
-          </div>
-        </div>
-
-        <div class="news-body">
-          <h3>F1TENTH Korea Delegation – UPenn CoE 방문</h3>
-          <p class="meta">
-            <span class="news-source">The Autoware Foundation</span> ·
-            <span class="news-date">예정일: Coming Soon</span>
-          </p>
-          <p>
-            F1TENTH Korea 대표단이 University of Pennsylvania Center of Excellence를 방문하여
-            자율주행 교육 및 레이싱 협력을 논의한 행사입니다. 세부 일정, 방문 프로그램,
-            공동 프로젝트 계획 등은 정리되는 대로 공유될 예정입니다.
-          </p>
-          <span class="news-badge">Coming Soon</span>
-        </div>
-      </article>
-
-      <!-- 카드 2 -->
-      <article class="news-card">
-        <div class="news-thumb">
-          <div class="news-thumb-placeholder">
-            <span class="news-thumb-tag">Series</span>
-            <span>Image Coming Soon</span>
-          </div>
-        </div>
-
-        <div class="news-body">
-          <h3>RoboRacer Korea – 국내 대학 공동 레이스 시리즈</h3>
-          <p class="meta">
-            <span class="news-source">RoboRacer Committee</span> ·
-            <span class="news-date">예정일: Coming Soon</span>
-          </p>
-          <p>
-            전국 공과대학 참여형 RoboRacer Korea 공동 레이스 시리즈 준비 중입니다.
-            트랙 규격, 차량 사양 가이드라인, 평가 방식, 운영 규정 등은
-            운영위원회 논의를 거쳐 단계적으로 공개될 예정입니다.
-          </p>
-          <p>
-            참가를 희망하는 대학, 동아리, 연구실은 사전 의향 조사를 통해
-            일정 및 개최 지역 선정에 의견을 주실 수 있습니다.
-          </p>
-          <span class="news-badge">Coming Soon</span>
-        </div>
-      </article>
-
-    </section>
-
-  </div>
-
-</main>
+    <p class="rr-news-editorial-note">제목과 소개 문구는 내용 이해를 돕기 위해 요약·편집했습니다. 정확한 기사 내용과 발표 사항은 각 원문을 확인해 주세요.</p>
+  </section>
+</div>
