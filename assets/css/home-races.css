@@ -1,46 +1,63 @@
 #head.home-hero {
   min-height: 0;
   padding: 0;
-  background: #f3f7f9;
+  background: #181015;
 }
 
 .home-hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
-  max-width: 1600px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 600px;
+  padding: 28px 24px 40px;
+  background: linear-gradient(rgba(10, 20, 28, .18), rgba(10, 20, 28, .24)),
+    url("../images/bg_header.jpg") no-repeat 58% center / cover;
 }
 
 .home-hero-layout .banner-content {
+  width: 100%;
+  max-width: 1140px;
   min-width: 0;
-  padding: 36px 20px;
-  background: #181015 url("../images/bg_header.jpg") no-repeat 58% center / cover;
+  padding: 0;
+  background: none;
 }
 
 .home-hero-layout .da-slider {
   min-width: 0;
-  height: 100%;
-  min-height: 480px;
+  height: 180px;
+  min-height: 180px;
 }
 
 .home-hero-layout .da-slide h2 {
-  font-size: clamp(28px, 3.3vw, 48px);
+  top: 0;
+  font-size: clamp(28px, 3.3vw, 44px);
   white-space: normal;
   line-height: 1.3;
+  text-align: center;
 }
 
 .home-hero-layout .da-slide p {
+  top: 75px;
   height: auto;
-  max-height: 160px;
+  max-height: 70px;
   font-size: 16px;
   line-height: 1.7;
+  text-align: center;
 }
 
 .home-page .home-upcoming {
+  width: 100%;
+  max-width: 800px;
   min-width: 0;
-  padding: 28px;
-  color: #243d50;
-  background: #f3f7f9;
+  margin: 16px auto 0;
+  padding: 24px;
+  color: #fff;
+  background: rgba(15, 30, 40, .82);
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 12px;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   text-align: left;
 }
 
@@ -54,28 +71,28 @@
 
 .home-upcoming-heading h2 {
   margin: 0 0 8px;
-  color: #173c56;
+  color: #fff;
   font-size: 24px;
   font-weight: 700;
 }
 
 .home-upcoming-heading p {
   margin: 0;
-  color: #526676;
+  color: #d6e4ec;
   font-size: 12px;
 }
 
 .home-upcoming-all {
   flex-shrink: 0;
   font-size: 12px;
-  color: #235c81;
+  color: #e0f2ff;
   font-weight: 600;
 }
 
 .home-upcoming-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .home-race-card {
@@ -84,7 +101,7 @@
   min-width: 0;
   padding: 18px;
   color: #243d50;
-  background: #fff;
+  background: rgba(255, 255, 255, .95);
   border: 1px solid #d9e3e9;
   border-top: 4px solid #2b709b;
   border-radius: 8px;
@@ -170,24 +187,20 @@
 }
 
 @media (max-width: 991px) {
-  .home-hero-layout { grid-template-columns: minmax(0, 1.35fr) minmax(310px, 1fr); }
-  .home-page .home-upcoming { padding: 22px; }
-  .home-upcoming-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .home-hero-layout .da-slide h2 { font-size: 30px; }
+  .home-hero-layout { padding: 26px 22px 32px; }
+  .home-page .home-upcoming { max-width: 740px; }
 }
 
 @media (max-width: 767px) {
-  .home-hero-layout { grid-template-columns: 1fr; }
-  .home-hero-layout .banner-content { padding: 24px 10px; }
-  .home-hero-layout .da-slider { min-height: 320px; height: 320px; }
-  .home-page .home-upcoming { padding: 28px 20px; }
-  .home-upcoming-heading { flex-direction: row; align-items: center; gap: 14px; }
-  .home-upcoming-heading h2 { font-size: 24px; }
-  .home-race-card { padding: 20px; }
-}
-
-@media (max-width: 360px) {
-  .home-upcoming-heading { align-items: flex-start; flex-direction: column; }
+  .home-hero-layout { padding: 24px 16px; background-position: 58% center; }
+  .home-hero-layout .banner-content { padding: 0; }
+  .home-hero-layout .da-slider { min-height: 180px; height: 180px; }
+  .home-hero-layout .da-slide h2 { font-size: 28px; }
+  .home-hero-layout .da-slide p { top: 85px; font-size: 14px; }
+  .home-page .home-upcoming { padding: 20px; }
+  .home-upcoming-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .home-upcoming-grid { grid-template-columns: 1fr; gap: 14px; }
+  .home-race-card { padding: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
