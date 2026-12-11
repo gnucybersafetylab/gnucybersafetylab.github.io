@@ -1,0 +1,195 @@
+#head.home-hero {
+  min-height: 0;
+  padding: 0;
+  background: #f3f7f9;
+}
+
+.home-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.home-hero-layout .banner-content {
+  min-width: 0;
+  padding: 36px 20px;
+  background: #181015 url("../images/bg_header.jpg") no-repeat 58% center / cover;
+}
+
+.home-hero-layout .da-slider {
+  min-width: 0;
+  height: 100%;
+  min-height: 480px;
+}
+
+.home-hero-layout .da-slide h2 {
+  font-size: clamp(28px, 3.3vw, 48px);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.home-hero-layout .da-slide p {
+  height: auto;
+  max-height: 160px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.home-page .home-upcoming {
+  min-width: 0;
+  padding: 28px;
+  color: #243d50;
+  background: #f3f7f9;
+  text-align: left;
+}
+
+.home-upcoming-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.home-upcoming-heading h2 {
+  margin: 0 0 8px;
+  color: #173c56;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.home-upcoming-heading p {
+  margin: 0;
+  color: #526676;
+  font-size: 12px;
+}
+
+.home-upcoming-all {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #235c81;
+  font-weight: 600;
+}
+
+.home-upcoming-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.home-race-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  color: #243d50;
+  background: #fff;
+  border: 1px solid #d9e3e9;
+  border-top: 4px solid #2b709b;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(24, 57, 78, .05);
+  text-decoration: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.home-race-card:hover,
+.home-race-card:focus {
+  color: #243d50;
+  border-color: #2b709b;
+  box-shadow: 0 6px 18px rgba(24, 57, 78, .12);
+  text-decoration: none;
+}
+
+.home-race-card:focus-visible,
+.home-upcoming-all:focus-visible {
+  outline: 3px solid #2b709b;
+  outline-offset: 4px;
+}
+
+.home-race-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #526676;
+  font-size: 13px;
+}
+
+.home-race-year {
+  padding: 3px 9px;
+  color: #235c81;
+  background: #eaf3f8;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.home-race-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.home-race-date {
+  margin: 0 0 7px;
+  color: #235c81;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.home-race-venue {
+  margin: 0 0 8px;
+  color: #526676;
+  font-size: 13px;
+}
+
+.home-race-note {
+  margin: 0 0 14px;
+  color: #526676;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.home-race-visit {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  color: #235c81;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-upcoming-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d9e3e9;
+}
+
+@media (max-width: 991px) {
+  .home-hero-layout { grid-template-columns: minmax(0, 1.35fr) minmax(310px, 1fr); }
+  .home-page .home-upcoming { padding: 22px; }
+  .home-upcoming-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .home-hero-layout .da-slide h2 { font-size: 30px; }
+}
+
+@media (max-width: 767px) {
+  .home-hero-layout { grid-template-columns: 1fr; }
+  .home-hero-layout .banner-content { padding: 24px 10px; }
+  .home-hero-layout .da-slider { min-height: 320px; height: 320px; }
+  .home-page .home-upcoming { padding: 28px 20px; }
+  .home-upcoming-heading { flex-direction: row; align-items: center; gap: 14px; }
+  .home-upcoming-heading h2 { font-size: 24px; }
+  .home-race-card { padding: 20px; }
+}
+
+@media (max-width: 360px) {
+  .home-upcoming-heading { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-race-card { transition: none; }
+}

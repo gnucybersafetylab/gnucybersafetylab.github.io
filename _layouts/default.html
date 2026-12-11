@@ -65,6 +65,9 @@
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-theme.css' | relative_url }}" media="screen">
   <link rel="stylesheet" href="{{ '/assets/css/da-slider.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% for stylesheet in page.stylesheets %}
+  <link rel="stylesheet" href="{{ stylesheet | relative_url }}">
+  {% endfor %}
   
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">

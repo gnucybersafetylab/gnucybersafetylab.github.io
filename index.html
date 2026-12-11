@@ -2,6 +2,8 @@
 layout: default
 title: "Home"
 nav_active: "home"
+stylesheets:
+  - /assets/css/home-races.css
 ---
 
 <div class="home-page">
@@ -10,7 +12,7 @@ nav_active: "home"
   <!-- 1. Hero / Slider               -->
   <!-- ============================== -->
   <header id="head" class="home-hero">
-    <div class="container">
+    <div class="home-hero-layout">
       <div class="banner-content">
         <div id="da-slider" class="da-slider">
 
@@ -50,6 +52,41 @@ nav_active: "home"
           </nav>
         </div>
       </div>
+
+  <section class="home-upcoming" aria-labelledby="home-upcoming-title">
+      <div class="home-upcoming-heading">
+        <div>
+          <h2 id="home-upcoming-title">Upcoming Races</h2>
+          <p>다가오는 대회를 최신 일정순으로 확인하세요.</p>
+        </div>
+        <a class="home-upcoming-all" href="{{ '/race/' | relative_url }}">전체 대회 보기 <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="home-upcoming-grid">
+        {% assign today = site.time | date: '%Y-%m-%d' | date: '%s' | plus: 0 %}
+        {% assign upcoming_races = site.data.upcoming_races | sort: 'start_date' | reverse %}
+        {% assign upcoming_count = 0 %}
+        {% for race in upcoming_races %}
+          {% assign race_end = race.end_date | date: '%s' | plus: 0 %}
+          {% if race_end >= today %}
+            {% assign upcoming_count = upcoming_count | plus: 1 %}
+            <a class="home-race-card" href="{{ race.url | escape }}">
+              <div class="home-race-meta">
+                <span class="home-race-year">{{ race.start_date | date: '%Y' }}</span>
+                <span>{{ race.city | escape }}</span>
+              </div>
+              <h3>{{ race.title | escape }}</h3>
+              <p class="home-race-date">{{ race.date_label | escape }}</p>
+              <p class="home-race-venue">{{ race.venue | escape }}</p>
+              <p class="home-race-note">{{ race.note | escape }}</p>
+              <span class="home-race-visit">대회 홈페이지 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          {% endif %}
+        {% endfor %}
+        {% if upcoming_count == 0 %}
+          <p class="home-upcoming-empty">새로운 대회 일정은 추후 공지됩니다. <a href="{{ '/race/' | relative_url }}">지난 대회 보기</a></p>
+        {% endif %}
+      </div>
+  </section>
     </div>
   </header>
 
