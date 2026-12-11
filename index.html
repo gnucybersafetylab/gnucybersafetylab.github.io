@@ -57,13 +57,13 @@ stylesheets:
       <div class="home-upcoming-heading">
         <div>
           <h2 id="home-upcoming-title">Upcoming Races</h2>
-          <p>다가오는 대회를 최신 일정순으로 확인하세요.</p>
+          <p>가까운 대회부터 순서대로 확인하세요.</p>
         </div>
         <a class="home-upcoming-all" href="{{ '/race/' | relative_url }}">전체 대회 보기 <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="home-upcoming-grid">
         {% assign today = site.time | date: '%Y-%m-%d' | date: '%s' | plus: 0 %}
-        {% assign upcoming_races = site.data.upcoming_races | sort: 'start_date' | reverse %}
+        {% assign upcoming_races = site.data.upcoming_races | sort: 'start_date' %}
         {% assign upcoming_count = 0 %}
         {% for race in upcoming_races %}
           {% assign race_end = race.end_date | date: '%s' | plus: 0 %}
