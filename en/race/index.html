@@ -1,0 +1,15 @@
+---
+layout: default
+lang: en
+translation_key: race
+nav_active: race
+title: "Races in Korea"
+description: "Upcoming RoboRacer races in Korea, registration information and past events."
+stylesheets: [/assets/css/home.css]
+---
+<div class="rr-home rr-news-page"><header class="rr-news-page-header"><div class="rr-shell"><p class="rr-eyebrow">RACE WITH US</p><h1>Races in Korea</h1><p>Find your next event and explore our race history.</p></div></header>
+<section class="rr-section rr-shell"><h2>Upcoming races</h2><div class="rr-resource-grid">
+{% assign races = site.data.upcoming_races | sort: 'start_date' %}{% assign today = site.time | date: '%Y-%m-%d' | date: '%s' | plus: 0 %}{% assign count = 0 %}{% for race in races %}{% assign race_end = race.end_date | date: '%s' | plus: 0 %}{% if race_end >= today %}{% assign count = count | plus: 1 %}
+<a class="rr-resource" href="{{ race.url | escape }}"><span class="rr-resource-label">{{ race.city_en }} ↗</span><h3>{{ race.title_en | escape }}</h3><p>{{ race.date_label_en }}<br>{{ race.venue_en | escape }}</p><p>{{ race.note_en | escape }}</p><span class="rr-resource-foot">Event website · language options available there</span></a>{% endif %}{% endfor %}{% if count == 0 %}<p>New race schedules will be announced here.</p>{% endif %}
+</div><p style="margin-top:30px">ICRA 2027 in Seoul plans to feature a <strong>vision-only race</strong>. Please refer to future announcements for detailed rules and participation requirements. The dates shown for ICRA are conference dates; the detailed race schedule is to be announced.</p><a class="rr-text-link" href="{{ '/en/race/rules/' | relative_url }}">Rules and preparation ↗</a></section>
+<section class="rr-section rr-history"><div class="rr-shell"><h2>Past events in Korea</h2><div class="rr-news-grid rr-news-archive">{% assign history = site.data.domestic_races | sort: 'date' | reverse %}{% for race in history %}<a class="rr-news-card" href="{% if race.url contains '://' %}{{ race.url | escape }}{% else %}{{ race.url | relative_url }}{% endif %}"><p class="rr-news-meta"><span>{{ race.city_en }}</span><time datetime="{{ race.date }}">{{ race.year }} · {{ race.date_label }}</time></p><h3>{{ race.title_en | escape }}</h3><p>{{ race.venue_en | escape }}</p><span class="rr-news-source">Event records{% unless race.url contains '://' %} · Korean{% endunless %} ↗</span></a>{% endfor %}</div></div></section></div>

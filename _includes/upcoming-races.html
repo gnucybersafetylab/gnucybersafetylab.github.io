@@ -1,0 +1,21 @@
+      <aside class="rr-upcoming" aria-labelledby="rr-upcoming-title">
+        <div class="rr-upcoming-heading"><span class="rr-live-dot" aria-hidden="true"></span><h2 id="rr-upcoming-title">Upcoming Races</h2><span class="rr-upcoming-season">2027</span></div>
+        <p class="rr-upcoming-intro">{% if page.lang == 'en' %}Your next races, in date order.{% else %}가장 가까운 레이스부터 만나보세요.{% endif %}</p>
+        {% assign today = site.time | date: '%Y-%m-%d' | date: '%s' | plus: 0 %}
+        {% assign upcoming_races = site.data.upcoming_races | sort: 'start_date' %}
+        {% assign upcoming_count = 0 %}
+        {% for race in upcoming_races %}
+          {% assign race_end = race.end_date | date: '%s' | plus: 0 %}
+          {% if race_end >= today %}
+            {% assign upcoming_count = upcoming_count | plus: 1 %}
+            <a class="rr-upcoming-race" href="{{ race.url | escape }}">
+              <div class="rr-race-meta"><span>{% if page.lang == 'en' %}{{ race.city_en | escape }}{% else %}{{ race.city | escape }}{% endif %}</span><span>{% if page.lang == 'en' %}{{ race.date_label_en | escape }}{% else %}{{ race.date_label | escape }}{% endif %}</span></div>
+              <h3>{% if page.lang == 'en' %}{{ race.title_en | escape }}{% else %}{{ race.title | escape }}{% endif %}</h3>
+              <p>{% if page.lang == 'en' %}{{ race.venue_en | escape }}{% else %}{{ race.venue | escape }}{% endif %}</p>
+              <div class="rr-race-bottom"><span>{% if page.lang == 'en' %}{{ race.note_en | escape }}{% else %}{{ race.note | escape }}{% endif %}</span><span aria-hidden="true">↗</span></div>
+            </a>
+          {% endif %}
+        {% endfor %}
+        {% if upcoming_count == 0 %}<p class="rr-upcoming-empty">{% if page.lang == 'en' %}New race schedules will be announced here.{% else %}새로운 대회 일정은 추후 공지됩니다.{% endif %}</p>{% endif %}
+        <a class="rr-upcoming-all" href="{% if page.lang == 'en' %}{{ '/en/race/' | relative_url }}{% else %}{{ '/race/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}All races{% else %}전체 대회 일정{% endif %} <span aria-hidden="true">→</span></a>
+      </aside>

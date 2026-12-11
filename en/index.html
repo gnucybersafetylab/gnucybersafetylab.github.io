@@ -1,0 +1,37 @@
+---
+layout: default
+lang: en
+translation_key: home
+nav_active: home
+title: "Build. Race. Research."
+description: "Discover autonomous racing in Korea: upcoming RoboRacer events, race history and opportunities to participate."
+image: /assets/images/home-racing-2027.png
+stylesheets: [/assets/css/home.css]
+scripts: [/assets/js/home.js]
+---
+<div class="rr-home">
+  <dialog class="rr-announcement" id="rr-icra-announcement" aria-labelledby="rr-announcement-title" aria-describedby="rr-announcement-description">
+    <button class="rr-announcement-close" type="button" data-announcement-close aria-label="Close announcement">×</button>
+    <p class="rr-eyebrow">ICRA 2027 · SEOUL</p><h2 id="rr-announcement-title">A new race.<br>Vision only.</h2>
+    <p id="rr-announcement-description">RoboRacer at ICRA 2027 in Seoul plans to feature a <strong>vision-only race</strong>.</p>
+    <p class="rr-announcement-note">Please refer to future announcements for the race format, eligibility and detailed rules.</p>
+    <div class="rr-actions"><a class="rr-button rr-button-orange" href="https://icra27seoul.roboracer.or.kr/">ICRA 2027 event website ↗</a><button class="rr-button rr-announcement-dismiss" type="button" data-announcement-close>Close</button></div>
+  </dialog>
+  <section class="rr-hero" aria-labelledby="rr-hero-title">
+    <img class="rr-hero-image" src="{{ '/assets/images/home-racing-2027.png' | relative_url }}" alt="Concept illustration of small autonomous racing cars competing through a corner" width="1672" height="941" fetchpriority="high"><div class="rr-hero-shade"></div>
+    <div class="rr-shell rr-hero-layout"><div class="rr-hero-copy"><p class="rr-eyebrow">BUILD. RACE. RESEARCH.</p><h1 id="rr-hero-title">Your code.<br>Your next race.</h1><p class="rr-hero-description">Build an autonomous car. Learn, compete and explore.<br>Prepare for your next race with RoboRacer Korea.</p><div class="rr-actions"><a class="rr-button rr-button-orange" href="{{ '/en/race/' | relative_url }}">Explore races ↗</a><a class="rr-button rr-button-glass" href="{{ '/en/join/' | relative_url }}">Get involved</a></div><p class="rr-hero-caption">Autonomous driving starts at 1/10 scale · Racing concept illustration</p></div>{% include upcoming-races.html %}</div>
+  </section>
+  <section class="rr-section rr-intro rr-shell"><div><p class="rr-eyebrow">FROM THE LAB TO THE TRACK</p><h2>Build knowledge.<br>Put it in motion.</h2></div><div class="rr-intro-copy"><p>RoboRacer Korea connects educators, researchers, students and developers through autonomous racing. We build small vehicles, develop driving software and test new ideas on real tracks.</p><p>From education to competition and research, we learn by building and racing together.</p><a class="rr-text-link" href="{{ '/en/about/' | relative_url }}">About RoboRacer Korea ↗</a></div></section>
+  <section class="rr-section rr-history" aria-labelledby="rr-history-title"><div class="rr-shell"><div class="rr-section-heading"><div><p class="rr-eyebrow">RACING IN KOREA</p><h2 id="rr-history-title">Our journey on the track</h2><p class="rr-section-description">From Jeju to Yeosu, Incheon, Changwon and Busan.<br>Explore the races that brought our community together.</p></div><div class="rr-history-controls" hidden><button type="button" data-timeline-prev aria-label="Earlier years" aria-controls="rr-timeline">←</button><button type="button" data-timeline-next aria-label="Later years" aria-controls="rr-timeline">→</button></div></div>
+    <div class="rr-timeline-region" id="rr-timeline" tabindex="0" role="region" aria-label="Korean race history, 2022 to 2026. Scroll horizontally to explore."><ol class="rr-timeline">
+      {% assign domestic_races = site.data.domestic_races | sort: 'date' %}{% assign race_years = domestic_races | group_by: 'year' %}{% for group in race_years %}
+      <li class="rr-timeline-year"><h3 class="rr-year">{{ group.name }}</h3><div class="rr-year-events">{% for race in group.items %}<article class="rr-history-event"><p class="rr-history-meta"><span>{{ race.city_en | escape }}</span><time datetime="{{ race.date }}">{{ race.date_label }}</time></p><a href="{% if race.url contains '://' %}{{ race.url | escape }}{% else %}{{ race.url | relative_url }}{% endif %}"><h4>{{ race.title_en | escape }}</h4><p>{{ race.venue_en | escape }}</p><span class="rr-history-link">Explore records{% unless race.url contains '://' %} (Korean){% endunless %} ↗</span></a></article>{% endfor %}</div></li>{% endfor %}
+    </ol></div><div class="rr-history-footer"><p>Scroll horizontally to explore each year. Historical records may be in Korean.</p><a class="rr-text-link" href="{{ '/en/race/' | relative_url }}">All races ↗</a></div>
+  </div></section>
+  <section class="rr-section rr-shell"><div class="rr-section-heading"><div><p class="rr-eyebrow">YOUR NEXT STEP</p><h2>Prepare for the track</h2><p class="rr-section-description">These resources are currently available in Korean.</p></div></div><div class="rr-resource-grid">
+    <a class="rr-resource" href="{{ '/build/' | relative_url }}"><span class="rr-resource-label">BUILD ↗</span><h3>Build your vehicle</h3><p>Explore hardware, assembly and setup guides.</p><span class="rr-resource-foot">Vehicle guides · Korean</span></a>
+    <a class="rr-resource" href="{{ '/learn/' | relative_url }}"><span class="rr-resource-label">LEARN ↗</span><h3>Learn autonomous driving</h3><p>Start with perception, planning and control.</p><span class="rr-resource-foot">Learning resources · Korean</span></a>
+    <a class="rr-resource" href="{{ '/en/race/rules/' | relative_url }}"><span class="rr-resource-label">RACE ↗</span><h3>Get race-ready</h3><p>Find event information and learn where to check the rules for your race.</p><span class="rr-resource-foot">Race preparation</span></a>
+  </div></section>
+  <section class="rr-partner"><div class="rr-shell rr-partner-inner"><div><p class="rr-eyebrow">LET’S BUILD THE NEXT RACE</p><h2>Join the next chapter.</h2><p>Race with us, collaborate on education or help host an event.</p></div><div class="rr-actions"><a class="rr-button rr-button-orange" href="{{ '/en/join/' | relative_url }}">Get involved ↗</a><a class="rr-button rr-button-outline" href="mailto:roboracer.korea@gmail.com">Contact us</a></div></div></section>
+</div>

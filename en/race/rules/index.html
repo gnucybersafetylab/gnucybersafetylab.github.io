@@ -1,0 +1,10 @@
+---
+layout: default
+lang: en
+translation_key: rules
+nav_active: race
+title: "Race Rules and Preparation"
+description: "Where to find the official rules and participation requirements for RoboRacer events in Korea."
+stylesheets: [/assets/css/home.css]
+---
+<div class="rr-home rr-news-page"><header class="rr-news-page-header"><div class="rr-shell"><p class="rr-eyebrow">BEFORE YOU RACE</p><h1>Rules and preparation</h1><p>Always check the official announcements for your chosen event.</p></div></header><section class="rr-section rr-shell"><h2>Start with the event website</h2><p>Vehicle specifications, permitted sensors, software requirements, inspection procedures and race formats may differ between events. Use the rules and updates published by each event’s organisers.</p><p><strong>ICRA 2027 vision-only race:</strong> a race using vision only is planned. The detailed format, eligibility and rules will be announced later. Please refer to future announcements before making final hardware or software decisions.</p><div class="rr-resource-grid">{% assign races = site.data.upcoming_races | sort: 'start_date' %}{% for race in races %}<a class="rr-resource" href="{{ race.url | escape }}"><h3>{{ race.title_en | escape }}</h3><p>Check the event website for registration, requirements and official updates.</p><span class="rr-resource-foot">Event website ↗</span></a>{% endfor %}</div><p style="margin-top:30px"><a href="{{ '/race/rules/' | relative_url }}">Historical rule documents (Korean)</a> are available for reference. They do not replace the rules for your event.</p><p>Questions about participation? <a href="mailto:roboracer.korea@gmail.com">Contact RoboRacer Korea</a>.</p></section></div>

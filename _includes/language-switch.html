@@ -1,0 +1,7 @@
+{% assign language_key = page.translation_key | default: page.nav_active %}
+{% assign language_pair = site.data.languages[language_key] %}
+<span class="rr-language-switch" aria-label="{% if page.lang == 'en' %}Language{% else %}언어 선택{% endif %}">
+  <a href="{{ language_pair.ko | default: '/' | relative_url }}" lang="ko" hreflang="ko" {% unless page.lang == 'en' %}aria-current="true"{% endunless %}>한국어</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ language_pair.en | default: '/en/' | relative_url }}" lang="en" hreflang="en" {% if page.lang == 'en' %}aria-current="true"{% endif %} {% unless language_pair %}title="English home"{% endunless %}>English</a>
+</span>

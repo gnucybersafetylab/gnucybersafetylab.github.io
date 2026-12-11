@@ -1,0 +1,15 @@
+<nav class="navbar navbar-inverse navbar-fixed-top rr-navigation rr-navigation-en" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navigation" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+      <a class="navbar-brand rr-brand" href="{{ '/en/' | relative_url }}" aria-label="RoboRacer Korea home"><span class="rr-brand-wordmark" aria-hidden="true"><span>ROBO</span>RACER</span><span class="rr-brand-region">KOREA<span>Autonomous racing community</span></span></a>
+    </div>
+    <div class="navbar-collapse collapse" id="main-navigation"><ul class="nav navbar-nav navbar-right">
+      <li {% if page.nav_active == 'race' %}class="active"{% endif %}><a href="{{ '/en/race/' | relative_url }}">Races</a></li>
+      <li><a href="{{ '/en/race/rules/' | relative_url }}">Rules</a></li>
+      <li {% if page.nav_active == 'organization' %}class="active"{% endif %}><a href="{{ '/en/about/' | relative_url }}">About</a></li>
+      <li><a class="rr-nav-join" href="{{ '/en/join/' | relative_url }}">Get involved ↗</a></li>
+      <li class="rr-language-item">{% include language-switch.html %}</li>
+    </ul></div>
+  </div>
+</nav>

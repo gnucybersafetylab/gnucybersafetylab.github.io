@@ -30,27 +30,7 @@ scripts:
         <div class="rr-actions"><a class="rr-button rr-button-orange" href="{{ '/race/' | relative_url }}">대회 살펴보기 <span aria-hidden="true">↗</span></a><a class="rr-button rr-button-glass" href="{{ '/build/' | relative_url }}">차량 제작 시작하기</a></div>
         <p class="rr-hero-caption">1/10 스케일에서 시작하는 자율주행의 가능성 · 레이싱 콘셉트 이미지</p>
       </div>
-      <aside class="rr-upcoming" aria-labelledby="rr-upcoming-title">
-        <div class="rr-upcoming-heading"><span class="rr-live-dot" aria-hidden="true"></span><h2 id="rr-upcoming-title">Upcoming Races</h2><span class="rr-upcoming-season">2027</span></div>
-        <p class="rr-upcoming-intro">가장 가까운 레이스부터 만나보세요.</p>
-        {% assign today = site.time | date: '%Y-%m-%d' | date: '%s' | plus: 0 %}
-        {% assign upcoming_races = site.data.upcoming_races | sort: 'start_date' %}
-        {% assign upcoming_count = 0 %}
-        {% for race in upcoming_races %}
-          {% assign race_end = race.end_date | date: '%s' | plus: 0 %}
-          {% if race_end >= today %}
-            {% assign upcoming_count = upcoming_count | plus: 1 %}
-            <a class="rr-upcoming-race" href="{{ race.url | escape }}">
-              <div class="rr-race-meta"><span>{{ race.city | escape }}</span><span>{{ race.date_label | escape }}</span></div>
-              <h3>{{ race.title | escape }}</h3>
-              <p>{{ race.venue | escape }}</p>
-              <div class="rr-race-bottom"><span>{{ race.note | escape }}</span><span aria-hidden="true">↗</span></div>
-            </a>
-          {% endif %}
-        {% endfor %}
-        {% if upcoming_count == 0 %}<p class="rr-upcoming-empty">새로운 대회 일정은 추후 공지됩니다.</p>{% endif %}
-        <a class="rr-upcoming-all" href="{{ '/race/' | relative_url }}">전체 대회 일정 <span aria-hidden="true">→</span></a>
-      </aside>
+      {% include upcoming-races.html %}
     </div>
   </section>
 
